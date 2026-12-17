@@ -1,1 +1,14 @@
-[{"name": "mouse", "price": 25.0, "quantity": 20, "status": "available"}]
+[
+    {
+        "name": "mouse",
+        "price": 25.0,
+        "quantity": 20,
+        "status": "available"
+    },
+    {
+        "name": "keyboard",
+        "price": 250.0,
+        "quantity": 10,
+        "status": "available"
+    }
+]
