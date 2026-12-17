@@ -1,8 +1,9 @@
-from typing import TypedDict
+from dataclasses import dataclass
 
 
-class Product(TypedDict):
+@dataclass
+class Product:
     name: str
     price: float
     quantity: int
-    status: str
+    status: str = "available"

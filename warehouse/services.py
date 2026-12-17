@@ -25,12 +25,12 @@ def add_product(
     if quantity < 0:
         raise ValueError("Error: invalid quantity")
 
-    product: Product = {
-        "name": name,
-        "price": price,
-        "quantity": quantity,
-        "status": STATUS_AVAILABLE,
-    }
+    product = Product(
+        name=name,
+        price=price,
+        quantity=quantity,
+        status=STATUS_AVAILABLE,
+    )
     products.append(product)
 
 
@@ -40,16 +40,16 @@ def update_product(
     amount: int,
 ) -> str:
     for product in products:
-        if product["name"] == name:
+        if product.name == name:
             if amount == 0:
                 return "Nothing changed"
 
-            new_quantity = product["quantity"] + amount
+            new_quantity = product.quantity + amount
 
             if new_quantity < 0:
                 return "Not enough products"
 
-            product["quantity"] = new_quantity
+            product.quantity = new_quantity
             return "Stock increased" if amount > 0 else "Stock decreased"
 
     return "Product not found"
@@ -57,7 +57,7 @@ def update_product(
 
 def delete_product(products: list[Product], name: str) -> bool:
     for product in products:
-        if product["name"] == name:
+        if product.name == name:
             products.remove(product)
             return True
 
@@ -65,28 +65,21 @@ def delete_product(products: list[Product], name: str) -> bool:
 
 
 def search_product(products: list[Product], name: str) -> list[Product]:
-    return [
-        product
-        for product in products
-        if name.lower() in product["name"].lower()
-    ]
+    return [product for product in products if name.lower() in product.name.lower()]
 
 
 def calculate_total(products: list[Product]) -> float:
-    return sum(
-        product["price"] * product["quantity"]
-        for product in products
-    )
+    return sum(product.price * product.quantity for product in products)
 
 
 def get_product_status(product: Product) -> str:
-    if product["quantity"] == 0:
+    if product.quantity == 0:
         return STATUS_OUT_OF_STOCK
-    if product["quantity"] < LOW_STOCK_LIMIT:
+    if product.quantity < LOW_STOCK_LIMIT:
         return STATUS_LOW_STOCK
-    if product["price"] > EXPENSIVE_PRICE_LIMIT:
+    if product.price > EXPENSIVE_PRICE_LIMIT:
         return STATUS_EXPENSIVE
-    if product["price"] > NORMAL_PRICE_LIMIT:
+    if product.price > NORMAL_PRICE_LIMIT:
         return STATUS_NORMAL
 
     return STATUS_CHEAP
